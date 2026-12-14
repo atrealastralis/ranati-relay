@@ -126,6 +126,7 @@
     <button class="tool" data-k="home"><svg viewBox="0 0 24 24" fill="none"><path d="M4 11l8-7 8 7M6 10v9h12v-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Home</button>
     <button class="tool" data-k="recents"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="14" rx="2" stroke="currentColor" stroke-width="2"/></svg>Recents</button>
     <button class="tool" data-k="notifications"><svg viewBox="0 0 24 24" fill="none"><path d="M6 9a6 6 0 1112 0c0 4 1.5 5.5 1.5 5.5H4.5S6 13 6 9z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 18a2 2 0 004 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Alerts</button>
+    <button class="tool" id="wake"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Wake</button>
     <button class="tool" data-k="lock"><svg viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 118 0v3" stroke="currentColor" stroke-width="2"/></svg>Lock</button>
     <span class="sp"></span>
     <span class="status"><span class="dot" id="dot"></span><span id="state">Connecting…</span></span>
@@ -265,6 +266,7 @@ cv.addEventListener('wheel', e => {
 }, {passive: false});
 
 document.querySelectorAll('[data-k]').forEach(b => b.onclick = () => send('key ' + b.dataset.k));
+$('wake').onclick = () => send('wake');
 $('fs').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 $('toggleData').onclick = () => { $('drawer').classList.toggle('closed'); fit(); };
 $('refreshData').onclick = () => send('data');
